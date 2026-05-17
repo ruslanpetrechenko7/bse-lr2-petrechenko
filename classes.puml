@@ -1,0 +1,67 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class User {
+  -id: int
+  -email: String
+  -password: String
+  -name: String
+  +register(): void
+  +login(): boolean
+  +logout(): void
+}
+
+class Document {
+  -id: int
+  -title: String
+  -format: String
+  -filePath: String
+  -uploadDate: Date
+  +upload(): void
+  +delete(): void
+  +getInfo(): String
+}
+
+class Index {
+  -id: int
+  -documentId: int
+  -createdAt: Date
+  +build(): void
+  +search(query: String): List
+}
+
+class ChatSession {
+  -id: int
+  -userId: int
+  -documentId: int
+  -createdAt: Date
+  +start(): void
+  +end(): void
+}
+
+class Message {
+  -id: int
+  -sessionId: int
+  -content: String
+  -role: String
+  -timestamp: Date
+  +send(): void
+  +getText(): String
+}
+
+class Quote {
+  -id: int
+  -text: String
+  -pageNumber: int
+  -documentId: int
+  +copy(): String
+  +getReference(): String
+}
+
+User "1" --> "0..*" Document : завантажує
+User "1" --> "0..*" ChatSession : створює
+Document "1" --> "1" Index : індексується
+ChatSession "1" --> "1..*" Message : містить
+ChatSession "1" --> "0..*" Quote : повертає
+Index "1" --> "0..*" Quote : знаходить
+@enduml

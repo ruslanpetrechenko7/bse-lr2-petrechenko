@@ -1,0 +1,26 @@
+@startuml
+actor "Користувач" as User
+participant "Інтерфейс" as UI
+participant "ChatSession" as Chat
+participant "Index" as Idx
+participant "AI-система" as AI
+participant "Quote" as Q
+
+User -> UI: вводить питання
+UI -> Chat: send(message)
+Chat -> Idx: search(query)
+
+alt результати знайдено
+  Idx -> Q: getQuotes()
+  Q --> Idx: список цитат
+  Idx --> Chat: релевантні фрагменти
+  Chat -> AI: generateAnswer(fragments)
+  AI --> Chat: відповідь з цитатами
+  Chat --> UI: відображити відповідь
+  UI --> User: показати цитати
+else результатів не знайдено
+  Idx --> Chat: порожній результат
+  Chat --> UI: повідомлення про відсутність
+  UI --> User: "Нічого не знайдено"
+end
+@enduml

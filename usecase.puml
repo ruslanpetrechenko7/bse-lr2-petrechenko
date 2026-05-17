@@ -1,0 +1,30 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Користувач" as User
+actor "AI-система" as AI
+
+rectangle "QuoteFinder AI" {
+  usecase "Реєстрація/Авторизація" as UC1
+  usecase "Завантаження документу" as UC2
+  usecase "Пошук цитати" as UC3
+  usecase "AI-відповідь на питання" as UC4
+  usecase "Копіювання цитати" as UC5
+  usecase "Перегляд історії запитів" as UC6
+  usecase "Індексація документу" as UC7
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC5
+User --> UC6
+
+UC2 ..> UC7 : <<include>>
+UC3 ..> UC4 : <<include>>
+UC4 ..> AI : <<include>>
+
+AI --> UC4
+AI --> UC7
+@enduml
